@@ -57,17 +57,6 @@
 				display: block;
 			}
 
-			.perfil {
-				width: 42px;
-				height: 42px;
-				border-radius: 50%;
-				background: #eadcf5;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				font-size: 21px;
-			}
-
 			main {
 				max-width: 600px;
 				margin: auto;
@@ -188,11 +177,13 @@
 			}
 
 			nav ul {
-				list-style: none;
-				display: flex;
-				justify-content: space-around;
-				max-width: 600px;
-				margin: auto;
+    			list-style: none;
+    			display: flex;
+    			justify-content: center;
+    			align-items: center;
+    			gap: 55px;
+    			max-width: 600px;
+    			margin: auto;
 			}
 
 			nav a {
@@ -285,9 +276,10 @@
 					max-width: 800px;
 				}
 
-				nav a {
-					font-size: 13px;
-				}
+				nav ul {
+    				max-width: 600px;
+    				gap: 100px;
+				}		
 			}
 		</style>
 	</head>
@@ -300,7 +292,7 @@
 					Acolhimento, Motivação, Inclusão e Identidade
 				</span>
 			</div>
-			<div class="perfil">👤</div>
+
 		</header>
 
 		<main>
@@ -358,33 +350,29 @@
 			</section>
 		</main>
 
-		<nav>
-			<ul>
-				<li>
-					<a href="/" class="ativo">
-						<span>⌂</span>
-						Início
-					</a>
-				</li>
-				<li>
-					<a href="/comunidade">
-						<span>♡</span>
-						Comunidade
-					</a>
-				</li>
-				<li>
-					<a href="/desabafar">
-						<span>＋</span>
-						Desabafar
-					</a>
-				</li>
-				<li>
-					<a href="/perfil">
-						<span>♙</span>
-						Perfil
-					</a>
-				</li>
-			</ul>
-		</nav>
+<nav>
+    <ul>
+        <li>
+            <a href="/" class="ativo">
+                <span>⌂</span>
+                Início
+            </a>
+        </li>
+
+        <li>
+            <a href="/comunidade">
+                <span>♡</span>
+                Comunidade
+            </a>
+        </li>
+
+        <li>
+            <a href="/historico">
+                <span>▤</span>
+                Histórico
+            </a>
+        </li>
+    </ul>
+</nav>
 	</body>
 </html>

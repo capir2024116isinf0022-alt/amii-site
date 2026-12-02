@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMII | Comunidade</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f4fc;
+            color: #393044;
+            min-height: 100vh;
+            padding-bottom: 90px;
+        }
+
+        header {
+            padding: 25px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #a477c5;
+            letter-spacing: 1px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .significado {
+            display: none;
+            position: absolute;
+            top: 38px;
+            left: 0;
+            background: white;
+            color: #746482;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: normal;
+            letter-spacing: normal;
+            white-space: nowrap;
+            box-shadow: 0 3px 12px rgba(90, 65, 110, 0.12);
+            z-index: 10;
+        }
+
+        .logo.aberto .significado {
+            display: block;
+        }
+
+        .perfil {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #eadcf5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        main {
+            max-width: 600px;
+            margin: auto;
+            padding: 10px 22px;
+        }
+
+        .boas-vindas {
+            margin-bottom: 25px;
+        }
+
+        .boas-vindas h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+            color: #49385b;
+        }
+
+        .boas-vindas p {
+            color: #81758c;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .destaque {
+            background: linear-gradient(135deg, #c9a9e2, #a98acb);
+            color: white;
+            padding: 25px;
+            border-radius: 22px;
+            margin-bottom: 28px;
+        }
+
+        .destaque h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .destaque p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .destaque a {
+            display: inline-block;
+            background: white;
+            color: #8965aa;
+            padding: 11px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        section h2 {
+            font-size: 19px;
+            margin-bottom: 15px;
+            color: #49385b;
+        }
+
+        .compartilhar {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            box-shadow: 0 3px 12px rgba(90, 65, 110, 0.06);
+        }
+
+        .compartilhar p {
+            color: #81758c;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .compartilhar a {
+            display: inline-block;
+            background: #a477c5;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* CARTAS FECHADAS */
+        .publicacoes {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .publicacao {
+            background: #eadcf5;
+            padding: 25px 20px;
+            border-radius: 18px;
+            margin-bottom: 0;
+            box-shadow: 0 3px 12px rgba(90, 65, 110, 0.06);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.25s ease;
+        }
+
+        .publicacao:hover {
+            transform: translateY(-4px);
+        }
+
+        .envelope {
+            display: block;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .publicacao > strong {
+            color: #49385b;
+            font-size: 15px;
+        }
+
+        .publicacao .categoria {
+            display: block;
+            color: #a477c5;
+            font-size: 12px;
+            margin: 7px 0 0;
+        }
+
+        /* CONTEÚDO DA CARTA */
+        .conteudo-carta {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .publicacao.aberta .conteudo-carta {
+            display: block;
+        }
+
+        .publicacao.aberta .envelope,
+        .publicacao.aberta > strong,
+        .publicacao.aberta > .categoria {
+            display: none;
+        }
+
+        .conteudo-carta strong {
+            color: #49385b;
+            font-size: 15px;
+        }
+
+        .conteudo-carta p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #746482;
+            margin: 12px 0 15px;
+        }
+
+        .descartar {
+            background: #a477c5;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .mensagem {
+            background: #f0e7f8;
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            margin-top: 28px;
+        }
+
+        .mensagem h2 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .mensagem p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #746482;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 13px 10px;
+            box-shadow: 0 -3px 15px rgba(60, 40, 80, 0.08);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 55px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #93869e;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav a span {
+            font-size: 21px;
+        }
+
+        nav a.ativo {
+            color: #a477c5;
+            font-weight: bold;
+        }
+
+        /* AJUSTES PARA COMPUTADORES */
+        @media (min-width: 900px) {
+            header {
+                padding: 30px 7%;
+            }
+
+            main {
+                max-width: 1100px;
+                padding: 25px 35px;
+            }
+
+            .boas-vindas h1 {
+                font-size: 32px;
+            }
+
+            .boas-vindas p {
+                font-size: 17px;
+            }
+
+            .destaque {
+                padding: 38px;
+            }
+
+            .destaque h2 {
+                font-size: 25px;
+            }
+
+            .destaque p {
+                font-size: 16px;
+                max-width: 750px;
+            }
+
+            .publicacoes {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            .publicacao {
+                padding: 25px;
+            }
+
+            .compartilhar {
+                padding: 28px;
+            }
+
+            section h2 {
+                font-size: 22px;
+            }
+
+            .mensagem {
+                padding: 28px;
+            }
+
+            nav ul {
+                max-width: 600px;
+                gap: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo" onclick="this.classList.toggle('aberto')">
+            AMII
+            <span class="significado">
+                Acolhimento, Motivação, Inclusão e Identidade
+            </span>
+        </div>
+
+    </header>
+
+    <main>
+
+        <div class="boas-vindas">
+            <h1>Nossa Comunidade 💜</h1>
+            <p>
+                Um espaço para compartilhar histórias, trocar experiências
+                e encontrar pessoas que entendem você.
+            </p>
+        </div>
+
+        <section class="destaque">
+            <h2>Você não está sozinho!</h2>
+            <p>
+                Aqui, cada história importa. Compartilhe seus pensamentos,
+                conheça outras experiências e construa conexões em um
+                ambiente de respeito, empatia e acolhimento.
+            </p>
+            <a href="/desabafar">Quero compartilhar</a>
+        </section>
+
+        <section>
+            <h2>Compartilhamentos da comunidade</h2>
+
+            <div class="publicacoes">
+
+                <div class="publicacao" onclick="abrirCarta(this)">
+                    <span class="envelope">💌</span>
+                    <strong>Uma pessoa da comunidade 💜</strong>
+                    <span class="categoria">🌷 Autoconhecimento</span>
+
+                    <div class="conteudo-carta">
+                        <strong>Uma pessoa da comunidade 💜</strong>
+                        <p>
+                            Hoje consegui respeitar meu próprio tempo e
+                            entendi que não preciso me comparar com ninguém.
+                            Cada pessoa tem sua própria caminhada.
+                        </p>
+                        <button class="descartar" onclick="descartarCarta(event, this)">
+                            Fechar e descartar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="publicacao" onclick="abrirCarta(this)">
+                    <span class="envelope">💌</span>
+                    <strong>Uma pessoa da comunidade 💜</strong>
+                    <span class="categoria">✨ Conquistas</span>
+
+                    <div class="conteudo-carta">
+                        <strong>Uma pessoa da comunidade 💜</strong>
+                        <p>
+                            Pequenos passos também são grandes conquistas.
+                            Hoje consegui fazer algo que estava adiando
+                            há muito tempo. Estou feliz comigo!
+                        </p>
+                        <button class="descartar" onclick="descartarCarta(event, this)">
+                            Fechar e descartar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="publicacao" onclick="abrirCarta(this)">
+                    <span class="envelope">💌</span>
+                    <strong>Uma pessoa da comunidade 💜</strong>
+                    <span class="categoria">🤝 Apoio</span>
+
+                    <div class="conteudo-carta">
+                        <strong>Uma pessoa da comunidade 💜</strong>
+                        <p>
+                            Às vezes, tudo o que precisamos é de alguém
+                            que nos escute sem julgar. Você merece ser
+                            acolhido e respeitado.
+                        </p>
+                        <button class="descartar" onclick="descartarCarta(event, this)">
+                            Fechar e descartar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="publicacao" onclick="abrirCarta(this)">
+                    <span class="envelope">💌</span>
+                    <strong>Uma pessoa da comunidade 💜</strong>
+                    <span class="categoria">💗 Motivação</span>
+
+                    <div class="conteudo-carta">
+                        <strong>Uma pessoa da comunidade 💜</strong>
+                        <p>
+                            Não desista de você. Mesmo nos dias difíceis,
+                            lembre-se de que sua história ainda está sendo
+                            escrita.
+                        </p>
+                        <button class="descartar" onclick="descartarCarta(event, this)">
+                            Fechar e descartar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mensagem">
+            <h2>Nosso combinado ✨</h2>
+            <p>
+                Respeite as diferenças, acolha sem julgar, preserve
+                a privacidade das pessoas e lembre-se de que cada
+                sentimento merece ser ouvido.
+            </p>
+        </section>
+
+    </main>
+
+    <nav>
+    <ul>
+        <li>
+            <a href="/" class="ativo">
+                <span>⌂</span>
+                Início
+            </a>
+        </li>
+
+        <li>
+            <a href="/comunidade">
+                <span>♡</span>
+                Comunidade
+            </a>
+        </li>
+
+        <li>
+            <a href="/historico">
+                <span>▤</span>
+                Histórico
+            </a>
+        </li>
+    </ul>
+</nav>
+    <script>
+        function abrirCarta(carta) {
+            carta.classList.toggle("aberta");
+        }
+
+        function descartarCarta(event, botao) {
+            event.stopPropagation();
+
+            const carta = botao.closest(".publicacao");
+
+            carta.style.opacity = "0";
+            carta.style.transform = "scale(0.8)";
+
+            setTimeout(() => {
+                carta.remove();
+            }, 250);
+        }
+    </script>
+
+</body>
+</html>

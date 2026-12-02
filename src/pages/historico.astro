@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMII | Histórico de Mensagens</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f4fc;
+            color: #393044;
+            min-height: 100vh;
+            padding-bottom: 90px;
+        }
+
+        header {
+            padding: 25px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #a477c5;
+            letter-spacing: 1px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .significado {
+            display: none;
+            position: absolute;
+            top: 38px;
+            left: 0;
+            background: white;
+            color: #746482;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: normal;
+            letter-spacing: normal;
+            white-space: nowrap;
+            box-shadow: 0 3px 12px rgba(90, 65, 110, 0.12);
+            z-index: 10;
+        }
+
+        .logo.aberto .significado {
+            display: block;
+        }
+
+        .perfil {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #eadcf5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        main {
+            max-width: 600px;
+            margin: auto;
+            padding: 10px 22px;
+        }
+
+        .boas-vindas {
+            margin-bottom: 25px;
+        }
+
+        .boas-vindas h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+            color: #49385b;
+        }
+
+        .boas-vindas p {
+            color: #81758c;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .destaque {
+            background: linear-gradient(135deg, #c9a9e2, #a98acb);
+            color: white;
+            padding: 25px;
+            border-radius: 22px;
+            margin-bottom: 28px;
+        }
+
+        .destaque h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .destaque p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .destaque a {
+            display: inline-block;
+            background: white;
+            color: #8965aa;
+            padding: 11px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        section h2 {
+            font-size: 19px;
+            margin-bottom: 15px;
+            color: #49385b;
+        }
+
+        .historico {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .mensagem-historico {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 3px 12px rgba(90, 65, 110, 0.06);
+            transition: transform 0.2s ease, opacity 0.25s ease;
+        }
+
+        .mensagem-historico:hover {
+            transform: translateY(-3px);
+        }
+
+        .cabecalho-mensagem {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .categoria {
+            color: #a477c5;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .data {
+            color: #93869e;
+            font-size: 12px;
+        }
+
+        .mensagem-historico p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #746482;
+        }
+
+        .conteudo-completo {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eadcf5;
+        }
+
+        .mensagem-historico.aberta .conteudo-completo {
+            display: block;
+        }
+
+        .acoes {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .botao {
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .ver-mais {
+            background: #eadcf5;
+            color: #8965aa;
+        }
+
+        .excluir {
+            background: #f3e8f0;
+            color: #a05d82;
+        }
+
+        .vazio {
+            display: none;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 18px;
+            text-align: center;
+            color: #81758c;
+            line-height: 1.6;
+        }
+
+        .vazio span {
+            display: block;
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .mensagem-final {
+            background: #f0e7f8;
+            padding: 20px;
+            border-radius: 18px;
+            margin-top: 28px;
+            margin-bottom: 25px;
+        }
+
+        .mensagem-final h2 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .mensagem-final p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #746482;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 13px 10px;
+            box-shadow: 0 -3px 15px rgba(60, 40, 80, 0.08);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 55px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #93869e;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav a span {
+            font-size: 21px;
+        }
+
+        nav a.ativo {
+            color: #a477c5;
+            font-weight: bold;
+        }
+
+        @media (min-width: 900px) {
+            header {
+                padding: 30px 7%;
+            }
+
+            main {
+                max-width: 1100px;
+                padding: 25px 35px;
+            }
+
+            .boas-vindas h1 {
+                font-size: 32px;
+            }
+
+            .boas-vindas p {
+                font-size: 17px;
+            }
+
+            .destaque {
+                padding: 38px;
+            }
+
+            .destaque h2 {
+                font-size: 25px;
+            }
+
+            .destaque p {
+                font-size: 16px;
+                max-width: 750px;
+            }
+
+            .historico {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            .mensagem-historico {
+                padding: 25px;
+            }
+
+            section h2 {
+                font-size: 22px;
+            }
+
+            .mensagem-final {
+                padding: 28px;
+            }
+
+            nav ul {
+                max-width: 600px;
+                gap: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo" onclick="this.classList.toggle('aberto')">
+            AMII
+            <span class="significado">
+                Acolhimento, Motivação, Inclusão e Identidade
+            </span>
+        </div>
+
+        <div class="perfil">👤</div>
+    </header>
+
+    <main>
+
+        <div class="boas-vindas">
+            <h1>Seu Histórico 💜</h1>
+            <p>
+                Este é o seu espaço pessoal para revisitar as mensagens
+                que você compartilhou. Cada palavra faz parte da sua história.
+            </p>
+        </div>
+
+        <section class="destaque">
+            <h2>Sua história importa! ✨</h2>
+            <p>
+                Olhar para trás também é uma forma de perceber o quanto
+                você cresceu. Aqui você pode acompanhar seus pensamentos,
+                sentimentos e momentos compartilhados.
+            </p>
+            <a href="/desabafar">Compartilhar uma nova mensagem</a>
+        </section>
+
+        <section>
+            <h2>Mensagens enviadas 💌</h2>
+
+            <div class="historico" id="historico">
+
+                <div class="mensagem-historico">
+                    <div class="cabecalho-mensagem">
+                        <span class="categoria">🌷 Autoconhecimento</span>
+                        <span class="data">02/12/2026</span>
+                    </div>
+
+                    <p>
+                        Hoje consegui respeitar meu próprio tempo...
+                    </p>
+
+                    <div class="conteudo-completo">
+                        <p>
+                            Hoje consegui respeitar meu próprio tempo e
+                            entendi que não preciso me comparar com ninguém.
+                            Cada pessoa tem sua própria caminhada.
+                        </p>
+                    </div>
+
+                    <div class="acoes">
+                        <button class="botao ver-mais"
+                            onclick="abrirMensagem(this)">
+                            Ler mensagem completa
+                        </button>
+
+                        <button class="botao excluir"
+                            onclick="excluirMensagem(this)">
+                            Excluir
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mensagem-historico">
+                    <div class="cabecalho-mensagem">
+                        <span class="categoria">✨ Conquistas</span>
+                        <span class="data">28/11/2026</span>
+                    </div>
+
+                    <p>
+                        Pequenos passos também são grandes conquistas...
+                    </p>
+
+                    <div class="conteudo-completo">
+                        <p>
+                            Pequenos passos também são grandes conquistas.
+                            Hoje consegui fazer algo que estava adiando
+                            há muito tempo. Estou feliz comigo!
+                        </p>
+                    </div>
+
+                    <div class="acoes">
+                        <button class="botao ver-mais"
+                            onclick="abrirMensagem(this)">
+                            Ler mensagem completa
+                        </button>
+
+                        <button class="botao excluir"
+                            onclick="excluirMensagem(this)">
+                            Excluir
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mensagem-historico">
+                    <div class="cabecalho-mensagem">
+                        <span class="categoria">🤝 Apoio</span>
+                        <span class="data">25/11/2026</span>
+                    </div>
+
+                    <p>
+                        Às vezes, tudo o que precisamos é de alguém...
+                    </p>
+
+                    <div class="conteudo-completo">
+                        <p>
+                            Às vezes, tudo o que precisamos é de alguém
+                            que nos escute sem julgar. Você merece ser
+                            acolhido e respeitado.
+                        </p>
+                    </div>
+
+                    <div class="acoes">
+                        <button class="botao ver-mais"
+                            onclick="abrirMensagem(this)">
+                            Ler mensagem completa
+                        </button>
+
+                        <button class="botao excluir"
+                            onclick="excluirMensagem(this)">
+                            Excluir
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mensagem-historico">
+                    <div class="cabecalho-mensagem">
+                        <span class="categoria">💗 Motivação</span>
+                        <span class="data">20/11/2026</span>
+                    </div>
+
+                    <p>
+                        Não desista de você. Mesmo nos dias difíceis...
+                    </p>
+
+                    <div class="conteudo-completo">
+                        <p>
+                            Não desista de você. Mesmo nos dias difíceis,
+                            lembre-se de que sua história ainda está sendo
+                            escrita.
+                        </p>
+                    </div>
+
+                    <div class="acoes">
+                        <button class="botao ver-mais"
+                            onclick="abrirMensagem(this)">
+                            Ler mensagem completa
+                        </button>
+
+                        <button class="botao excluir"
+                            onclick="excluirMensagem(this)">
+                            Excluir
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="vazio" id="vazio">
+                <span>💌</span>
+                <strong>Nenhuma mensagem por aqui ainda.</strong>
+                <p>
+                    Quando você compartilhar algo, suas mensagens
+                    poderão aparecer neste espaço.
+                </p>
+            </div>
+        </section>
+
+        <section class="mensagem-final">
+            <h2>Um lembrete para você ✨</h2>
+            <p>
+                Não importa quantas vezes você precise recomeçar.
+                Sua caminhada é única, seus sentimentos são importantes
+                e você merece acolhimento em cada etapa. 💜
+            </p>
+        </section>
+
+    </main>
+
+<nav>
+    <ul>
+        <li>
+            <a href="/" class="ativo">
+                <span>⌂</span>
+                Início
+            </a>
+        </li>
+
+        <li>
+            <a href="/comunidade">
+                <span>♡</span>
+                Comunidade
+            </a>
+        </li>
+
+        <li>
+            <a href="/historico">
+                <span>▤</span>
+                Histórico
+            </a>
+        </li>
+    </ul>
+</nav>
+
+    <script>
+        function abrirMensagem(botao) {
+            const mensagem = botao.closest(".mensagem-historico");
+            mensagem.classList.toggle("aberta");
+
+            const conteudo = mensagem.querySelector(".conteudo-completo");
+
+            if (mensagem.classList.contains("aberta")) {
+                conteudo.style.display = "block";
+                botao.textContent = "Fechar mensagem";
+            } else {
+                conteudo.style.display = "none";
+                botao.textContent = "Ler mensagem completa";
+            }
+        }
+
+        function excluirMensagem(botao) {
+            const mensagem = botao.closest(".mensagem-historico");
+
+            mensagem.style.opacity = "0";
+            mensagem.style.transform = "scale(0.9)";
+
+            setTimeout(() => {
+                mensagem.remove();
+
+                const historico = document.getElementById("historico");
+
+                if (historico.children.length === 0) {
+                    document.getElementById("vazio").style.display = "block";
+                }
+            }, 250);
+        }
+    </script>
+
+</body>
+</html>
