@@ -358,14 +358,18 @@
 <body>
 
     <header>
-        <div class="logo" onclick="this.classList.toggle('aberto')">
-            AMII
-            <span class="significado">
-                Acolhimento, Motivação, Inclusão e Identidade
-            </span>
-        </div>
+		<div class="logo" onclick="this.classList.toggle('aberto')">
+			<img
+				src="/images/logo.png"
+				alt="Logo AMII"
+				style="width: 170px !important; height: 130px !important; object-fit: contain; display: block;"
+			>
 
-    </header>
+			<span class="significado">
+				Acolhimento, Motivação, Inclusão e Identidade
+			</span>
+		</div>
+	</header>
 
     <main>
 
@@ -481,14 +485,14 @@
     <nav>
     <ul>
         <li>
-            <a href="/" class="ativo">
+            <a href="/">
                 <span>⌂</span>
                 Início
             </a>
         </li>
 
         <li>
-            <a href="/comunidade">
+            <a href="/comunidade" class="ativo">
                 <span>♡</span>
                 Comunidade
             </a>
@@ -502,24 +506,6 @@
         </li>
     </ul>
 </nav>
-    <script>
-        function abrirCarta(carta) {
-            carta.classList.toggle("aberta");
-        }
-
-        function descartarCarta(event, botao) {
-            event.stopPropagation();
-
-            const carta = botao.closest(".publicacao");
-
-            carta.style.opacity = "0";
-            carta.style.transform = "scale(0.8)";
-
-            setTimeout(() => {
-                carta.remove();
-            }, 250);
-        }
-    </script>
 
 </body>
 </html>
