@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMII | Chat Anônimo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f4fc;
+            color: #393044;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 650px;
+            min-height: 500px;
+            background: white;
+            border-radius: 22px;
+            box-shadow: 0 5px 25px rgba(128, 85, 165, 0.12);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #f0e8f7;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #8055a5;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #776b82;
+        }
+
+        .tela-inicial {
+            text-align: center;
+            padding: 65px 25px;
+        }
+
+        .tela-inicial h2 {
+            margin-bottom: 15px;
+            color: #8055a5;
+        }
+
+        .tela-inicial p {
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            border-radius: 25px;
+            padding: 13px 25px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .botao-principal {
+            background: #a477c5;
+            color: white;
+        }
+
+        .botao-sair {
+            background: #f0e8f7;
+            color: #8055a5;
+        }
+
+        #aguardando {
+            display: none;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        #conversa {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            min-height: 420px;
+        }
+
+        .status {
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            color: #8055a5;
+            background: #faf7fc;
+        }
+
+        #mensagens {
+            flex: 1;
+            padding: 20px;
+            min-height: 250px;
+            max-height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mensagem {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 15px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .minha-mensagem {
+            align-self: flex-end;
+            background: #e9dff2;
+        }
+
+        .outra-mensagem {
+            align-self: flex-start;
+            background: #f5f1f8;
+        }
+
+        .mensagem small {
+            display: block;
+            text-align: right;
+            font-size: 10px;
+            color: #82768c;
+            margin-top: 5px;
+        }
+
+        .aviso-ofensiva {
+            display: none;
+            margin: 12px 20px;
+            padding: 13px;
+            background: #fff1f1;
+            color: #a33d3d;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .alerta-risco {
+            display: none;
+            margin: 15px;
+            padding: 18px;
+            background: #f3eafa;
+            border: 1px solid #d8c1eb;
+            border-radius: 15px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .alerta-risco h3 {
+            color: #8055a5;
+            margin-bottom: 10px;
+        }
+
+        .alerta-risco a {
+            color: #8055a5;
+            font-weight: bold;
+        }
+
+        .area-envio {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            border-top: 1px solid #eee6f4;
+        }
+
+        .area-envio textarea {
+            flex: 1;
+            resize: none;
+            border: 1px solid #dfd2e9;
+            border-radius: 15px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .area-envio textarea:focus {
+            border-color: #a477c5;
+        }
+
+        .rodape {
+            padding: 15px;
+            text-align: center;
+        }
+
+        #erro {
+            color: #a33d3d;
+            font-size: 13px;
+            text-align: center;
+            padding: 8px 15px;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 8px;
+            }
+
+            .chat-container {
+                min-height: 90vh;
+            }
+
+            .area-envio {
+                flex-direction: column;
+            }
+
+            .area-envio button {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <header>
+        <img src="/images/logo-amii.png" alt="Logo AMII" class="logo-chat">
+        <p>Um espaço para conversar, ouvir e acolher.</p>
+    </header>
+
+    <section class="tela-inicial" id="inicio">
+        <h2>Vamos conversar?</h2>
+
+        <p>
+            Conheça alguém novo e compartilhe seus pensamentos
+            em uma conversa anônima e respeitosa.
+        </p>
+
+        <button class="botao-principal" onclick="entrarNoChat()">
+            Encontrar alguém
+        </button>
+    </section>
+
+    <section id="aguardando">
+        <h2>Procurando alguém... ♡</h2>
+        <p>Estamos procurando uma pessoa para conversar com você.</p>
+        <br>
+        <button class="botao-sair" onclick="sairDoChat()">
+            Cancelar
+        </button>
+    </section>
+
+    <section id="conversa">
+
+        <div class="status">
+            Você está conversando anonimamente com alguém.
+        </div>
+
+        <div class="alerta-risco" id="alertaRisco">
+            <h3>Você é importante. Sua vida importa. 💜</h3>
+
+            Se você está pensando em tirar a própria vida
+            ou se machucar, não precisa enfrentar isso sozinho(a).
+
+            <p>
+                <strong>CVV – 188:</strong>
+                ligue gratuitamente, 24 horas por dia.
+            </p>
+
+            <p>
+                Procure também um responsável ou adulto de confiança
+                e conte o que está acontecendo.
+            </p>
+
+            <p>
+                Se estiver em perigo imediato, procure um pronto-socorro
+                ou ligue para o SAMU – 192.
+            </p>
+
+            Você merece cuidado, apoio e acolhimento.
+        </div>
+
+        <div id="mensagens"></div>
+
+        <div class="aviso-ofensiva" id="avisoOfensiva"></div>
+
+        <div id="erro"></div>
+
+        <div class="area-envio">
+            <textarea
+                id="campoMensagem"
+                rows="2"
+                maxlength="2000"
+                placeholder="Escreva sua mensagem..."
+            ></textarea>
+
+            <button class="botao-principal" onclick="enviarMensagem()">
+                Enviar
+            </button>
+        </div>
+
+        <div class="rodape">
+            <button class="botao-sair" onclick="sairDoChat()">
+                Encerrar conversa
+            </button>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    let usuario = null;
+    let conversa = null;
+    let intervaloStatus = null;
+    let intervaloMensagens = null;
+    let ultimaQuantidade = 0;
+
+    const inicio = document.getElementById("inicio");
+    const aguardando = document.getElementById("aguardando");
+    const telaConversa = document.getElementById("conversa");
+    const mensagens = document.getElementById("mensagens");
+    const campoMensagem = document.getElementById("campoMensagem");
+    const erro = document.getElementById("erro");
+    const avisoOfensiva = document.getElementById("avisoOfensiva");
+    const alertaRisco = document.getElementById("alertaRisco");
+
+    async function entrarNoChat() {
+        try {
+            const resposta = await fetch("/entrar", {
+                method: "POST"
+            });
+
+            const dados = await resposta.json();
+
+            usuario = dados.usuario;
+
+            inicio.style.display = "none";
+
+            if (dados.status === "conectado") {
+                iniciarConversa(dados.conversa);
+            } else {
+                aguardando.style.display = "block";
+
+                intervaloStatus = setInterval(verificarStatus, 1500);
+            }
+
+        } catch (e) {
+            alert("Não foi possível conectar ao chat. Tente novamente.");
+        }
+    }
+
+    async function verificarStatus() {
+        if (!usuario) return;
+
+        try {
+            const resposta = await fetch("/status/" + encodeURIComponent(usuario));
+            const dados = await resposta.json();
+
+            if (dados.status === "conectado") {
+                clearInterval(intervaloStatus);
+                iniciarConversa(dados.conversa);
+            }
+
+            if (dados.status === "encerrado") {
+                limparIntervalos();
+                alert("A conexão foi encerrada. Você pode procurar outra pessoa.");
+                voltarInicio();
+            }
+
+        } catch (e) {
+            console.error("Erro ao verificar conexão:", e);
+        }
+    }
+
+    function iniciarConversa(id) {
+        conversa = id;
+
+        aguardando.style.display = "none";
+        telaConversa.style.display = "flex";
+
+        carregarMensagens();
+
+        intervaloMensagens = setInterval(carregarMensagens, 1200);
+    }
+
+    async function carregarMensagens() {
+        if (!usuario || !conversa) return;
+
+        try {
+            const resposta = await fetch(
+                "/mensagens/" + encodeURIComponent(conversa) +
+                "?usuario=" + encodeURIComponent(usuario)
+            );
+
+            if (!resposta.ok) {
+                limparIntervalos();
+                alert("Esta conversa foi encerrada.");
+                voltarInicio();
+                return;
+            }
+
+            const dados = await resposta.json();
+
+            mensagens.innerHTML = "";
+
+            dados.forEach(item => {
+                const elemento = document.createElement("div");
+
+                elemento.className = "mensagem " +
+                    (item.usuario === usuario
+                        ? "minha-mensagem"
+                        : "outra-mensagem");
+
+                const texto = document.createElement("div");
+                texto.textContent = item.mensagem;
+
+                const horario = document.createElement("small");
+                horario.textContent = item.horario;
+
+                elemento.appendChild(texto);
+                elemento.appendChild(horario);
+
+                mensagens.appendChild(elemento);
+            });
+
+            if (dados.some(item => item.alerta_risco === true)) {
+                alertaRisco.style.display = "block";
+            }
+
+            if (dados.length !== ultimaQuantidade) {
+                mensagens.scrollTop = mensagens.scrollHeight;
+                ultimaQuantidade = dados.length;
+            }
+
+        } catch (e) {
+            console.error("Erro ao carregar mensagens:", e);
+        }
+    }
+
+    async function enviarMensagem() {
+        const texto = campoMensagem.value.trim();
+
+        if (!texto || !usuario || !conversa) return;
+
+        erro.textContent = "";
+        avisoOfensiva.style.display = "none";
+
+        try {
+            const resposta = await fetch("/enviar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    usuario: usuario,
+                    conversa: conversa,
+                    mensagem: texto
+                })
+            });
+
+            const dados = await resposta.json();
+
+            if (!resposta.ok) {
+                avisoOfensiva.textContent = dados.erro ||
+                    "Não foi possível enviar a mensagem.";
+
+                avisoOfensiva.style.display = "block";
+                return;
+            }
+
+            campoMensagem.value = "";
+
+            await carregarMensagens();
+
+        } catch (e) {
+            erro.textContent = "Erro ao enviar mensagem. Tente novamente.";
+        }
+    }
+
+    campoMensagem.addEventListener("keydown", function(evento) {
+        if (evento.key === "Enter" && !evento.shiftKey) {
+            evento.preventDefault();
+            enviarMensagem();
+        }
+    });
+
+    async function sairDoChat() {
+        limparIntervalos();
+
+        if (usuario) {
+            try {
+                await fetch("/sair", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        usuario: usuario
+                    })
+                });
+            } catch (e) {
+                console.error("Erro ao sair:", e);
+            }
+        }
+
+        voltarInicio();
+    }
+
+    function limparIntervalos() {
+        clearInterval(intervaloStatus);
+        clearInterval(intervaloMensagens);
+
+        intervaloStatus = null;
+        intervaloMensagens = null;
+    }
+
+    function voltarInicio() {
+        usuario = null;
+        conversa = null;
+        ultimaQuantidade = 0;
+
+        inicio.style.display = "block";
+        aguardando.style.display = "none";
+        telaConversa.style.display = "none";
+
+        mensagens.innerHTML = "";
+        alertaRisco.style.display = "none";
+        avisoOfensiva.style.display = "none";
+        erro.textContent = "";
+        campoMensagem.value = "";
+    }
+</script>
+
+</body>
+</html>

@@ -352,6 +352,72 @@
                 gap: 100px;
             }
         }
+
+
+
+
+/* ESTRELAS DECORATIVAS DO AMII */
+body {
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: "✧";
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    color: #a477c5;
+    opacity: 0.45;
+    font-size: 17px;
+}
+
+body::before {
+    top: 8%;
+    left: 5%;
+    text-shadow:
+        150px 100px #a477c5,
+        320px 220px #b995d3,
+        520px 70px #a477c5,
+        700px 300px #b995d3,
+        900px 130px #a477c5,
+        1100px 400px #b995d3,
+        250px 500px #a477c5,
+        850px 600px #b995d3,
+        400px 750px #a477c5,
+        1050px 800px #b995d3,
+        150px 950px #a477c5,
+        650px 1050px #b995d3,
+        1200px 1150px #a477c5,
+        300px 1300px #b995d3,
+        800px 1450px #a477c5,
+        1100px 1600px #b995d3,
+        450px 1750px #a477c5,
+        950px 1900px #b995d3;
+}
+
+body::after {
+    top: 15%;
+    left: 12%;
+    font-size: 13px;
+    content: "⋆";
+    text-shadow:
+        200px 250px #b995d3,
+        450px 100px #a477c5,
+        650px 450px #b995d3,
+        950px 250px #a477c5,
+        1200px 550px #b995d3,
+        350px 650px #a477c5,
+        750px 850px #b995d3,
+        100px 1000px #a477c5,
+        550px 1200px #b995d3,
+        1100px 1350px #a477c5,
+        250px 1500px #b995d3,
+        850px 1650px #a477c5,
+        400px 1850px #b995d3,
+        1250px 2000px #a477c5;
+}
+
     </style>
 </head>
 
@@ -497,7 +563,12 @@
                 Comunidade
             </a>
         </li>
-
+        <li>
+    			<a href="https://verbose-enigma-vp5qgvpj579j2wgv6-5000.app.github.dev/chat">
+        			<span>☏</span>
+        			Chat
+    			</a>
+			</li>
         <li>
             <a href="/historico">
                 <span>▤</span>
